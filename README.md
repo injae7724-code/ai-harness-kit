@@ -9,7 +9,7 @@ AI 어시스턴트(Claude Code, GitHub Copilot, Gemini, Codex)에 공통으로 �
 | AGENTS.md | 공통 규칙 템플릿(`{{...}}` 채우기) |
 | CLAUDE.md, GEMINI.md | 도구별 차이만 |
 | .github/copilot-instructions.md | Copilot용 압축 지침 |
-| .claude/skills/ | 스킬 4종 |
+| .claude/skills/ | 스킬 3종(interview-me, deepen-prompt, orchestrator-mode) |
 
 ## 도구별 쓰는 법
 
@@ -25,4 +25,8 @@ AI 어시스턴트(Claude Code, GitHub Copilot, Gemini, Codex)에 공통으로 �
 
 ## 라이선스
 
-MIT. `diagram-design` 스킬은 외부 MIT 원본이라 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고한다.
+MIT.
+
+## 추천 외부 스킬
+
+- [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT): 아키텍처·시퀀스·ER 등 다이어그램을 HTML/SVG로 만든다. 용량이 커서 이 레포에는 번들하지 않았다. 쓰려면 그 레포의 `skills/diagram-design` 폴더를 `.claude/skills/`로 복사한다.
