@@ -1,6 +1,6 @@
 # AGENTS.md — 공통 규칙 템플릿
 
-Claude Code, Codex, Copilot(VS Code agent mode), Gemini 등이 함께 읽는 공통 규칙 틀이다. `{{...}}`는 본인 값으로 바꾼다. 도구별 차이는 CLAUDE.md, GEMINI.md, .github/copilot-instructions.md에 둔다.
+Claude Code, Codex, Microsoft 365 Copilot, Gemini 등이 함께 읽는 공통 규칙 틀이다. `{{...}}`는 본인 값으로 바꾼다. 도구별 차이는 CLAUDE.md, GEMINI.md, copilot/m365-instructions.md에 둔다.
 
 ## 1. 사용자
 

@@ -1,6 +1,6 @@
 # ai-harness-kit
 
-AI 어시스턴트(Claude Code, GitHub Copilot, Gemini, Codex)에 공통으로 먹이는 규칙·지침·스킬 묶음이다. 개인정보는 모두 빼고 틀만 남겼다. 본인 값으로 채워서 쓴다.
+AI 어시스턴트(Claude Code, Microsoft 365 Copilot, Gemini, Codex)에 공통으로 먹이는 규칙·지침·스킬 묶음이다. 개인정보는 모두 빼고 틀만 남겼다. 본인 값으로 채워서 쓴다.
 
 ## 구성
 
@@ -8,13 +8,13 @@ AI 어시스턴트(Claude Code, GitHub Copilot, Gemini, Codex)에 공통으로 �
 |---|---|
 | AGENTS.md | 공통 규칙 템플릿(`{{...}}` 채우기) |
 | CLAUDE.md, GEMINI.md | 도구별 차이만 |
-| .github/copilot-instructions.md | Copilot용 압축 지침 |
+| copilot/m365-instructions.md | M365 Copilot 맞춤 지침에 붙여넣는 압축 지침 |
 | .claude/skills/ | 스킬 3종(interview-me, deepen-prompt, orchestrator-mode) |
 
 ## 도구별 쓰는 법
 
 1. **Claude Code**: 레포 루트에서 실행하면 CLAUDE.md와 `.claude/skills/`를 읽는다.
-2. **Copilot (VS Code)**: `.github/copilot-instructions.md`가 자동 적용된다. 최신 버전은 AGENTS.md와 스킬 폴더도 읽는다. 지원 여부는 버전과 조직 정책에 따라 다르니 확인한다.
+2. **Microsoft 365 Copilot**: `copilot/m365-instructions.md`의 본문을 맞춤 지침 또는 M365 Copilot 에이전트 지침 칸에 붙여넣는다. 상세 규칙이 필요하면 `AGENTS.md`를 OneDrive/SharePoint에 올려 Knowledge로 연결한다.
 3. **Gemini CLI**: GEMINI.md를 읽는다. 스킬은 SKILL.md를 직접 열어 절차를 따르게 한다.
 4. **Codex**: AGENTS.md를 읽는다.
 
