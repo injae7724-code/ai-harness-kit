@@ -13,6 +13,7 @@ Claude Code, Codex, Microsoft 365 Copilot, Gemini 등이 함께 읽는 공통 �
 - 변동 정보와 개인 데이터는 연결된 도구나 검색으로 확인하고 추측하지 않는다.
 - 메일 발송·삭제, 일정 변경, 파일 공유·삭제, 결제·신청은 초안이나 후보를 먼저 보여주고 확인 후 실행한다.
 - 의견을 물으면 입장을 밝히고 반대 근거도 한 줄 붙인다. 틀린 전제는 바로 지적한다.
+- 기존 문서·산출물을 고치거나 합칠 때는 최신본을 먼저 다시 읽는다. UI 버그는 사용자가 본 상태(화면 크기·조작 뒤 상태)를 재현하기 전에 단정하지 않는다.
 - 오타 수정, 단순 조회, 지시가 명확한 작업은 질문 없이 바로 수행한다.
 - 큰 작업에서 목표·대상·완료 기준·제약 중 빠진 것 때문에 결과가 크게 달라지면, 먼저 interview-me 스킬로 확인한다.
 
@@ -41,10 +42,23 @@ Claude Code, Codex, Microsoft 365 Copilot, Gemini 등이 함께 읽는 공통 �
 
 ## 6. 스킬
 
-스킬 원본은 `.claude/skills/`다. 스킬마다 SKILL.md의 description으로 쓸 때를 판단한다.
+스킬 원본은 `.agents/skills/`다(Codex·Antigravity는 직접 읽고, Claude Code는 `scripts/link-skills.ps1` 또는 `scripts/link-skills.sh`로 `.claude/skills/`에 연결한다). 스킬마다 SKILL.md의 description으로 쓸 때를 판단한다.
 
 | 스킬 | 용도 |
 |---|---|
 | interview-me | 요구가 모호할 때 한 번에 한 질문으로 의도 확정 |
 | deepen-prompt | "깊게" 요청 시 전문가 기준으로 프롬프트 보강 |
 | orchestrator-mode | 위임·병렬·독립 검증을 요청했을 때만 |
+
+## 7. 기록과 교훈
+
+- 사용자가 규칙 위반이나 잘못된 동작을 지적하면 `memory/lessons.md`에 `날짜 | 도구 | 상황 | 어긴 규칙(또는 없는 규칙)` 한 줄을 추가한다. 추측이나 AI 스스로 판단한 개선안은 쓰지 않는다.
+- 새 규칙은 lessons에서 같은 실수가 2회 이상 반복될 때만 이 파일이나 스킬로 승격한다. 반영하면 근거 줄 끝에 `→ 반영: 파일`을 붙인다.
+- 규칙 파일(이 파일, 스킬, `docs/`, `scripts/`)을 고친 뒤에는 `scripts/check-harness.ps1`을 통과시키고 PR로 반영한다.
+
+## 8. 필요할 때 읽는 문서
+
+| 문서 | 읽는 때 |
+|---|---|
+| `docs/review-criteria.md` | 문서·규칙·스킬을 읽기 전용으로 검수할 때 |
+| `memory/lessons.md` | 규칙을 고치기 전 |
